@@ -1,0 +1,147 @@
+::ng-deep .mat-mdc-dialog-container {
+  border-radius: 12px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 12px 12px 0 0;
+  margin: -24px -24px 24px -24px;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.close-button {
+  color: white;
+}
+
+.summary-card {
+  border-radius: 8px;
+}
+
+.section {
+  margin-bottom: 24px;
+  padding: 16px;
+  background: #f9f9f9;
+  border-radius: 8px;
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.section-title h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.section-title mat-icon {
+  color: #667eea;
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+}
+
+mat-divider {
+  margin-bottom: 16px !important;
+}
+
+.info-group {
+  display: grid;
+  gap: 12px;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-item label {
+  font-weight: 600;
+  color: #666;
+  font-size: 14px;
+  min-width: 150px;
+}
+
+.info-item span {
+  color: #333;
+  text-align: right;
+  word-break: break-word;
+}
+
+.languages-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.language-tag {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.no-data {
+  color: #999;
+  font-style: italic;
+}
+
+.additional-info {
+  margin: 0;
+  color: #333;
+  line-height: 1.6;
+  padding: 12px;
+  background: white;
+  border-left: 4px solid #667eea;
+  border-radius: 4px;
+}
+
+mat-dialog-actions {
+  padding: 20px 24px !important;
+  gap: 12px;
+  border-top: 1px solid #e0e0e0;
+  margin: 0 -24px -24px -24px;
+  padding-top: 16px !important;
+}
+
+button mat-icon {
+  margin-right: 8px;
+}
+
+@print {
+  .close-button,
+  mat-dialog-actions {
+    display: none;
+  }
+
+  .modal-header {
+    page-break-after: avoid;
+  }
+}

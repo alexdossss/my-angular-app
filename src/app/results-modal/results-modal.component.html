@@ -1,0 +1,100 @@
+<div class="modal-header">
+  <h2 mat-dialog-title>Interview Details Summary</h2>
+  <button mat-icon-button (click)="close()" class="close-button">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<mat-dialog-content>
+  <mat-card class="summary-card">
+    <div class="section">
+      <div class="section-title">
+        <mat-icon>person</mat-icon>
+        <h3>Personal Information</h3>
+      </div>
+      <mat-divider></mat-divider>
+      <div class="info-group">
+        <div class="info-item">
+          <label>Full Name:</label>
+          <span>{{ formattedData.fullName }}</span>
+        </div>
+        <div class="info-item">
+          <label>Email:</label>
+          <span>{{ formattedData.email }}</span>
+        </div>
+        <div class="info-item">
+          <label>Phone:</label>
+          <span>{{ formattedData.phone }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <mat-icon>work</mat-icon>
+        <h3>Professional Details</h3>
+      </div>
+      <mat-divider></mat-divider>
+      <div class="info-group">
+        <div class="info-item">
+          <label>Position Applied:</label>
+          <span>{{ formattedData.position }}</span>
+        </div>
+        <div class="info-item">
+          <label>Years of Experience:</label>
+          <span>{{ formattedData.yearsOfExperience }}+ years</span>
+        </div>
+        <div class="info-item">
+          <label>Programming Languages:</label>
+          <div class="languages-list">
+            <span *ngIf="formattedData.programmingLanguages.length > 0" class="language-tag">
+              {{ formattedData.programmingLanguages.join(', ') }}
+            </span>
+            <span *ngIf="formattedData.programmingLanguages.length === 0" class="no-data">
+              No languages selected
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <mat-icon>event</mat-icon>
+        <h3>Interview Schedule</h3>
+      </div>
+      <mat-divider></mat-divider>
+      <div class="info-group">
+        <div class="info-item">
+          <label>Interview Date:</label>
+          <span>{{ formattedData.interviewDate }}</span>
+        </div>
+        <div class="info-item">
+          <label>Interview Time:</label>
+          <span>{{ formattedData.interviewTime }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" *ngIf="formattedData.additionalInfo">
+      <div class="section-title">
+        <mat-icon>note</mat-icon>
+        <h3>Additional Information</h3>
+      </div>
+      <mat-divider></mat-divider>
+      <div class="info-group">
+        <p class="additional-info">{{ formattedData.additionalInfo }}</p>
+      </div>
+    </div>
+  </mat-card>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button (click)="print()">
+    <mat-icon>print</mat-icon>
+    Print
+  </button>
+  <button mat-raised-button color="primary" (click)="close()">
+    Close
+  </button>
+</mat-dialog-actions>
